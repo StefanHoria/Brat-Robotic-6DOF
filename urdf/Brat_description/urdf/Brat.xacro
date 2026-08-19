@@ -1,0 +1,388 @@
+<?xml version="1.0" ?>
+<robot name="Brat" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+<xacro:include filename="$(find Brat_description)/urdf/materials.xacro" />
+<xacro:include filename="$(find Brat_description)/urdf/Brat.trans" />
+<xacro:include filename="$(find Brat_description)/urdf/Brat.gazebo" />
+<link name="base_link">
+  <inertial>
+    <origin xyz="1.9836552886180905e-13 -2.6448737181574542e-17 0.010258892435100277" rpy="0 0 0"/>
+    <mass value="5.398770731399023"/>
+    <inertia ixx="0.014332" iyy="0.014332" izz="0.028229" ixy="-0.0" iyz="-0.0" ixz="0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://Brat_description/meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://Brat_description/meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="Axa1_1">
+  <inertial>
+    <origin xyz="0.009124512427553771 3.731360940659091e-06 0.03994289130964314" rpy="0 0 0"/>
+    <mass value="21.415609353644516"/>
+    <inertia ixx="0.056695" iyy="0.07557" izz="0.099391" ixy="-4e-06" iyz="2e-06" ixz="-1e-05"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.0 -0.0 -0.03" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://Brat_description/meshes/Axa1_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.0 -0.0 -0.03" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://Brat_description/meshes/Axa1_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="Axa2_1">
+  <inertial>
+    <origin xyz="0.04577933428987607 2.821995917720221e-05 0.011397847402465272" rpy="0 0 0"/>
+    <mass value="5.485306457085249"/>
+    <inertia ixx="0.00509" iyy="0.007214" izz="0.005967" ixy="-0.0" iyz="-2e-06" ixz="4.9e-05"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.14 -3e-05 -0.07" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://Brat_description/meshes/Axa2_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.14 -3e-05 -0.07" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://Brat_description/meshes/Axa2_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="Tija_1">
+  <inertial>
+    <origin xyz="-7.478260091731137e-08 0.00021844446933251007 0.1399997483797859" rpy="0 0 0"/>
+    <mass value="10.206779277110137"/>
+    <inertia ixx="0.077519" iyy="0.077519" izz="0.007276" ixy="0.0" iyz="-0.000109" ixz="0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.185 -0.000145 -0.1375" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://Brat_description/meshes/Tija_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.185 -0.000145 -0.1375" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://Brat_description/meshes/Tija_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="Axa3_1">
+  <inertial>
+    <origin xyz="-0.18332890047415618 -0.09874134842758465 0.3960550758877083" rpy="0 0 0"/>
+    <mass value="5.735004168183383"/>
+    <inertia ixx="0.005184" iyy="0.008028" izz="0.00675" ixy="-0.0" iyz="-3e-06" ixz="0.000103"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.259978 -0.099429 -0.099846" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://Brat_description/meshes/Axa3_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.259978 -0.099429 -0.099846" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://Brat_description/meshes/Axa3_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="capat1_1">
+  <inertial>
+    <origin xyz="0.0007792012368729728 8.800852044431675e-05 0.0561016493571066" rpy="0 0 0"/>
+    <mass value="5.485306457085249"/>
+    <inertia ixx="0.00509" iyy="0.007214" izz="0.005967" ixy="-1e-06" iyz="-2e-06" ixz="-4.9e-05"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.185 -0.000581 -0.4175" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://Brat_description/meshes/capat1_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.185 -0.000581 -0.4175" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://Brat_description/meshes/capat1_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="Tija2_1">
+  <inertial>
+    <origin xyz="-2.448369289115293e-07 0.00031710895213203595 0.1399999656418145" rpy="0 0 0"/>
+    <mass value="10.206779277110137"/>
+    <inertia ixx="0.077519" iyy="0.077518" izz="0.007276" ixy="0.0" iyz="-0.000159" ixz="0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.075 -0.000815 -0.552499" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://Brat_description/meshes/Tija2_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.075 -0.000815 -0.552499" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://Brat_description/meshes/Tija2_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="capat_1">
+  <inertial>
+    <origin xyz="-0.26407573828971115 -0.10263542196172315 -0.4889168023594175" rpy="0 0 0"/>
+    <mass value="5.735004168183383"/>
+    <inertia ixx="0.00675" iyy="0.008028" izz="0.005184" ixy="-1e-06" iyz="-6e-06" ixz="-0.000103"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.349977 -0.10423 -1.384766" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://Brat_description/meshes/capat_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.349977 -0.10423 -1.384766" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://Brat_description/meshes/capat_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="Axa4_1">
+  <inertial>
+    <origin xyz="0.04577902696904937 -0.0001417312563917546 0.011397297327181866" rpy="0 0 0"/>
+    <mass value="5.485306457085249"/>
+    <inertia ixx="0.00509" iyy="0.007214" izz="0.005967" ixy="-1e-06" iyz="1.7e-05" ixz="4.9e-05"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.1425 -0.001611 -0.897498" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://Brat_description/meshes/Axa4_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.1425 -0.001611 -0.897498" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://Brat_description/meshes/Axa4_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="Axa5_1">
+  <inertial>
+    <origin xyz="0.011397178528359392 -0.0007305131074318517 0.045774133083784085" rpy="0 0 0"/>
+    <mass value="5.485306457085249"/>
+    <inertia ixx="0.005967" iyy="0.007214" izz="0.00509" ixy="1.3e-05" iyz="2.8e-05" ixz="4.9e-05"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.1875 -0.000724 -0.964992" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://Brat_description/meshes/Axa5_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.1875 -0.000724 -0.964992" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://Brat_description/meshes/Axa5_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="baza_gripper_1">
+  <inertial>
+    <origin xyz="0.014838628627181494 -0.00015957154967724476 -2.4967855947188866e-06" rpy="0 0 0"/>
+    <mass value="1.4039073983038082"/>
+    <inertia ixx="0.000875" iyy="0.000747" izz="0.000747" ixy="-1e-06" iyz="0.0" ixz="-0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.254996 0.000601 -1.009979" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://Brat_description/meshes/baza_gripper_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.254996 0.000601 -1.009979" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://Brat_description/meshes/baza_gripper_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="glisaj_degete_1">
+  <inertial>
+    <origin xyz="0.03084313882540085 -0.0003319106568968437 -4.402268805048237e-06" rpy="0 0 0"/>
+    <mass value="0.9690689230712822"/>
+    <inertia ixx="0.001488" iyy="0.00105" izz="0.001036" ixy="-5e-06" iyz="0.0" ixz="-0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.299993 0.001086 -1.009972" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://Brat_description/meshes/glisaj_degete_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.299993 0.001086 -1.009972" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://Brat_description/meshes/glisaj_degete_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="deget1_1">
+  <inertial>
+    <origin xyz="-0.9288202774236334 0.5755671418575311 0.11067093042642362" rpy="0 0 0"/>
+    <mass value="0.7666080751165338"/>
+    <inertia ixx="0.000167" iyy="0.002592" izz="0.002439" ixy="2.6e-05" iyz="2e-06" ixz="0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="-1.338133 0.582892 -0.899218" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://Brat_description/meshes/deget1_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-1.338133 0.582892 -0.899218" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://Brat_description/meshes/deget1_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="deget2_1">
+  <inertial>
+    <origin xyz="-0.9314331456228431 0.6254987193376875 0.1989254300469473" rpy="0 0 0"/>
+    <mass value="0.7666080751165338"/>
+    <inertia ixx="0.000167" iyy="0.002592" izz="0.002439" ixy="2.6e-05" iyz="2e-06" ixz="0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="-1.341286 0.582708 -0.811629" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://Brat_description/meshes/deget2_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-1.341286 0.582708 -0.811629" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://Brat_description/meshes/deget2_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<joint name="Revolute 1" type="continuous">
+  <origin xyz="0.0 0.0 0.03" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="Axa1_1"/>
+  <axis xyz="0.0 0.0 1.0"/>
+</joint>
+
+<joint name="Revolute 2" type="continuous">
+  <origin xyz="0.14 3e-05 0.04" rpy="0 0 0"/>
+  <parent link="Axa1_1"/>
+  <child link="Axa2_1"/>
+  <axis xyz="1.0 0.000218 -0.0"/>
+</joint>
+
+<joint name="Rigid 3" type="fixed">
+  <origin xyz="0.045 0.000115 0.0675" rpy="0 0 0"/>
+  <parent link="Axa2_1"/>
+  <child link="Tija_1"/>
+</joint>
+
+<joint name="Revolute 4" type="continuous">
+  <origin xyz="0.074978 0.098848 -0.317654" rpy="0 0 0"/>
+  <parent link="capat1_1"/>
+  <child link="Axa3_1"/>
+  <axis xyz="1.0 0.000218 -0.0"/>
+</joint>
+
+<joint name="Rigid 5" type="fixed">
+  <origin xyz="0.0 0.000436 0.28" rpy="0 0 0"/>
+  <parent link="Tija_1"/>
+  <child link="capat1_1"/>
+</joint>
+
+<joint name="Rigid 6" type="fixed">
+  <origin xyz="-0.184978 -0.098614 0.452653" rpy="0 0 0"/>
+  <parent link="Axa3_1"/>
+  <child link="Tija2_1"/>
+</joint>
+
+<joint name="Rigid 7" type="fixed">
+  <origin xyz="0.274977 0.103415 0.832267" rpy="0 0 0"/>
+  <parent link="Tija2_1"/>
+  <child link="capat_1"/>
+</joint>
+
+<joint name="Revolute 8" type="continuous">
+  <origin xyz="-0.207477 -0.102619 -0.487268" rpy="0 0 0"/>
+  <parent link="capat_1"/>
+  <child link="Axa4_1"/>
+  <axis xyz="1.0 0.000218 -0.0"/>
+</joint>
+
+<joint name="Revolute 9" type="continuous">
+  <origin xyz="0.045 -0.000887 0.067494" rpy="0 0 0"/>
+  <parent link="Axa4_1"/>
+  <child link="Axa5_1"/>
+  <axis xyz="3e-06 -0.013278 0.999912"/>
+</joint>
+
+<joint name="Rigid 10" type="fixed">
+  <origin xyz="0.067496 -0.001325 0.044987" rpy="0 0 0"/>
+  <parent link="Axa5_1"/>
+  <child link="baza_gripper_1"/>
+</joint>
+
+<joint name="Rigid 11" type="fixed">
+  <origin xyz="0.044997 -0.000485 -7e-06" rpy="0 0 0"/>
+  <parent link="baza_gripper_1"/>
+  <child link="glisaj_degete_1"/>
+</joint>
+
+<joint name="Slider 12" type="prismatic">
+  <origin xyz="1.03814 -0.581806 -0.110754" rpy="0 0 0"/>
+  <parent link="glisaj_degete_1"/>
+  <child link="deget1_1"/>
+  <axis xyz="-0.010776 -0.999854 -0.013277"/>
+  <limit upper="0.0" lower="-0.04" effort="100" velocity="100"/>
+</joint>
+
+<joint name="Slider 13" type="prismatic">
+  <origin xyz="1.041293 -0.581622 -0.198343" rpy="0 0 0"/>
+  <parent link="glisaj_degete_1"/>
+  <child link="deget2_1"/>
+  <axis xyz="-0.010776 -0.999854 -0.013277"/>
+  <limit upper="0.04" lower="-0.0025" effort="100" velocity="100"/>
+</joint>
+
+</robot>
