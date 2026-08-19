@@ -19,5 +19,9 @@
 
 # Scriptul fusion2urdf este cod tert vendorizat: nu il numara la statistica de limbaje
 tools/** linguist-vendored
-# Fisierele generate de URDF Importer nu sunt cod scris de mana
-unity/BratRoboticUnity/Assets/URDF/** linguist-generated
+# Mesh-urile si materialele generate de URDF Importer nu sunt cod scris de mana
+unity/BratRoboticUnity/Assets/URDF/Brat_description/meshes/** linguist-generated
+unity/BratRoboticUnity/Assets/URDF/Brat_description/Materials/** linguist-generated
+# CMakeLists.txt si package.xml sunt sabloane generate de fusion2urdf
+**/CMakeLists.txt linguist-generated
+**/package.xml linguist-generated
