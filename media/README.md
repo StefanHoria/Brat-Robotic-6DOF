@@ -7,9 +7,9 @@
 | `screenshots/01-fusion360-model-joints.png` | Modelul CAD în Fusion 360, cu joint-urile vizibile |
 | `screenshots/02-unity-brat-importat.png` | Robotul după importul URDF în Unity |
 | `screenshots/03-unity-editor-ierarhie.png` | Editorul Unity: ierarhia link-urilor și inspectorul camerei |
-| `screenshots/04-simulare-pozitie-initiala.png` | Poziția inițială, deasupra mesei cu cuburi |
-| `screenshots/05-simulare-brat-extins.png` | Brațul extins pe verticală |
-| `screenshots/06-simulare-raza-actiune.png` | Raza maximă de acțiune |
+| `screenshots/04-simulare-gripper-langa-obiecte.png` | Gripper coborât lângă cuburile de pe masă |
+| `screenshots/05-simulare-brat-vertical.png` | Brațul ridicat pe verticală |
+| `screenshots/06-simulare-intindere-maxima.png` | Întindere spre masa de destinație — raza de acțiune |
 | `screenshots/07-gripper-detaliu.png` | Detaliu al gripper-ului cu două degete |
 | `screenshots/08-scena-pick-and-place.png` | Scena completă: robot, mese, cuburi-țintă |
 

@@ -55,9 +55,9 @@ model + joints  ───▶  URDF + STL + inerții  ───▶  ArticulationB
 |---|---|
 | ![Model Fusion 360](media/screenshots/01-fusion360-model-joints.png) | ![Robot în Unity](media/screenshots/02-unity-brat-importat.png) |
 
-| Poziție inițială | Braț extins | Rază de acțiune |
+| Gripper coborât spre cuburi | Braț ridicat pe verticală | Întindere spre masa de destinație |
 |---|---|---|
-| ![Poziție inițială](media/screenshots/04-simulare-pozitie-initiala.png) | ![Braț extins](media/screenshots/05-simulare-brat-extins.png) | ![Rază de acțiune](media/screenshots/06-simulare-raza-actiune.png) |
+| ![Gripper coborât spre cuburi](media/screenshots/04-simulare-gripper-langa-obiecte.png) | ![Braț ridicat pe verticală](media/screenshots/05-simulare-brat-vertical.png) | ![Întindere maximă](media/screenshots/06-simulare-intindere-maxima.png) |
 
 | Detaliu gripper | Scena pick & place |
 |---|---|
