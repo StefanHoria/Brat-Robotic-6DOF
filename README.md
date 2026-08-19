@@ -1,212 +1,217 @@
-# Braț Robotic 6 axe — Fusion 360 → URDF → Unity
+# 6-Axis Robotic Arm — Fusion 360 → URDF → Unity
 
-Simulare funcțională a unui braț robotic industrial de 6 axe, modelat în **Autodesk Fusion 360**,
-exportat automat în format **URDF** și integrat în **Unity 6** prin *Unity Robotics Hub*
-(URDF Importer + ArticulationBody) pentru operațiuni de tip **pick & place**.
+A working simulation of a 6-axis industrial robotic arm, modelled in **Autodesk Fusion 360**,
+exported automatically to **URDF** and integrated into **Unity 6** through the *Unity Robotics Hub*
+(URDF Importer + ArticulationBody) for **pick & place** operations.
 
-> Proiect realizat pentru disciplina **Realitate Virtuală**
-> Autor: **Ștefan Horia-Eusebiu** · Profesor îndrumător: **Florin Stelian Gîrbabica**
+> Coursework for the **Virtual Reality** module
+> Author: **Ștefan Horia-Eusebiu** · Supervisor: **Florin Stelian Gîrbabica**
 
-![Demo braț robotic în Unity](media/demo.gif)
+> 🇷🇴 Documentul în limba română: [README.ro.md](README.ro.md)
 
----
-
-## Cuprins
-
-- [Obiectiv](#obiectiv)
-- [Rezultate](#rezultate)
-- [Galerie](#galerie)
-- [Arhitectura proiectului](#arhitectura-proiectului)
-- [Structura repository-ului](#structura-repository-ului)
-- [Cum rulezi simularea](#cum-rulezi-simularea)
-- [Specificații tehnice](#specificații-tehnice)
-- [Documentație detaliată](#documentație-detaliată)
-- [Tehnologii folosite](#tehnologii-folosite)
-- [Licență și atribuiri](#licență-și-atribuiri)
+![Robotic arm demo in Unity](media/demo.gif)
 
 ---
 
-## Obiectiv
+## Contents
 
-Proiectul urmărește **integrarea modelării 3D (Fusion 360) cu motorul grafic Unity** pentru a crea
-un sistem robotic funcțional, demonstrând cinematica și fizica manipulării obiectelor.
+- [Objective](#objective)
+- [Results](#results)
+- [Gallery](#gallery)
+- [Project architecture](#project-architecture)
+- [Repository structure](#repository-structure)
+- [Running the simulation](#running-the-simulation)
+- [Technical specification](#technical-specification)
+- [Detailed documentation](#detailed-documentation)
+- [Technologies used](#technologies-used)
+- [Licensing and attribution](#licensing-and-attribution)
 
-Fluxul complet, de la piesă CAD la robot controlabil în timp real, este automatizat:
+---
+
+## Objective
+
+The project sets out to **integrate 3D modelling (Fusion 360) with the Unity game engine** to build
+a working robotic system, demonstrating the kinematics and the physics of object manipulation.
+
+The full path, from a CAD part to a robot controllable in real time, is automated:
 
 ```
-  Fusion 360            fusion2urdf           URDF Importer            Unity 6
-model + joints  ───▶  URDF + STL + inerții  ───▶  ArticulationBody  ───▶  simulare fizică
+  Fusion 360             fusion2urdf              URDF Importer            Unity 6
+model + joints  ───▶  URDF + STL + inertias  ───▶  ArticulationBody  ───▶  physics simulation
 ```
 
-## Rezultate
+## Results
 
-- Simulare funcțională a brațului robotic, capabilă să reproducă mișcările mecanice reale.
-- **Control cinematic** independent al fiecărei articulații, direct din tastatură.
-- **Mecanism pick & place**: gripper cu două degete acționate prismatic, capabil să ridice,
-  să transporte și să elibereze cuburile din scenă.
-- **Fizică în timp real**: coliziuni și interacțiuni realiste între braț, obiecte și mese,
-  prin `ArticulationBody` și collidere generate din geometria CAD.
-- **Sistem de camere** (cameră principală + cameră secundară) pentru urmărirea operațiunilor
-  din unghiuri diferite.
+- A working simulation of the robotic arm, able to reproduce real mechanical motion.
+- **Kinematic control** of each joint independently, straight from the keyboard.
+- **Pick & place mechanism**: a two-finger gripper driven by prismatic joints, able to lift, carry
+  and release the cubes in the scene.
+- **Real-time physics**: realistic collisions and interactions between the arm, the objects and the
+  tables, through `ArticulationBody` and colliders generated from the CAD geometry.
+- **Camera system** (main camera + secondary camera) for following the operation from different
+  angles.
 
-## Galerie
+## Gallery
 
-| Model CAD cu joint-uri (Fusion 360) | Robot importat în Unity |
+| CAD model with joints (Fusion 360) | Robot imported into Unity |
 |---|---|
-| ![Model Fusion 360](media/screenshots/01-fusion360-model-joints.png) | ![Robot în Unity](media/screenshots/02-unity-brat-importat.png) |
+| ![Fusion 360 model](media/screenshots/01-fusion360-model-joints.png) | ![Robot in Unity](media/screenshots/02-unity-brat-importat.png) |
 
-| Gripper coborât spre cuburi | Braț ridicat pe verticală | Întindere spre masa de destinație |
+| Gripper lowered to the cubes | Arm raised vertically | Reaching the destination table |
 |---|---|---|
-| ![Gripper coborât spre cuburi](media/screenshots/04-simulare-gripper-langa-obiecte.png) | ![Braț ridicat pe verticală](media/screenshots/05-simulare-brat-vertical.png) | ![Întindere maximă](media/screenshots/06-simulare-intindere-maxima.png) |
+| ![Gripper lowered to the cubes](media/screenshots/04-simulare-gripper-langa-obiecte.png) | ![Arm raised vertically](media/screenshots/05-simulare-brat-vertical.png) | ![Maximum reach](media/screenshots/06-simulare-intindere-maxima.png) |
 
-| Detaliu gripper | Scena pick & place |
+| Gripper close-up | Pick & place scene |
 |---|---|
-| ![Gripper](media/screenshots/07-gripper-detaliu.png) | ![Scena](media/screenshots/08-scena-pick-and-place.png) |
+| ![Gripper](media/screenshots/07-gripper-detaliu.png) | ![Scene](media/screenshots/08-scena-pick-and-place.png) |
 
-**Ierarhia importată în Unity** — fiecare link URDF devine un `GameObject` cu `ArticulationBody`,
-plus sub-obiectele `Visuals` și `Collisions`:
+**The hierarchy imported into Unity** — every URDF link becomes a `GameObject` with an
+`ArticulationBody`, plus the `Visuals` and `Collisions` child objects:
 
-![Editorul Unity](media/screenshots/03-unity-editor-ierarhie.png)
+![The Unity editor](media/screenshots/03-unity-editor-ierarhie.png)
 
-Înregistrarea completă a simulării: [`media/demo-simulare.mp4`](media/demo-simulare.mp4) (80 s)
+Full recording of the simulation: [`media/demo-simulare.mp4`](media/demo-simulare.mp4) (80 s)
 
-## Arhitectura proiectului
+## Project architecture
 
-| Etapă | Ce se întâmplă | Unde se vede în repo |
+| Stage | What happens | Where it lives |
 |---|---|---|
-| **1. Proiectare CAD** | Modelare 3D modulară a componentelor (bază, brațe, gripper); definirea punctelor de pivot și a relațiilor cinematice (*joints*) direct în Fusion 360. | [`cad/`](cad/) |
-| **2. Export date** | Script custom **fusion2urdf** care automatizează exportul: structură ierarhică XML (URDF) + geometrie STL, inclusiv mase și tensori de inerție calculați de Fusion. | [`urdf/`](urdf/) |
-| **3. Integrare Unity** | Import prin *URDF Importer*, maparea automată a componentelor, configurarea fizicii și a limitelor de mișcare cu `ArticulationBody`. | [`unity/`](unity/) |
-| **4. Simulare** | Control cinematic pe articulații, gripper funcțional, coliziuni în timp real. | [`media/`](media/) |
+| **1. CAD design** | Modular 3D modelling of the components (base, arms, gripper); pivot points and kinematic relations (*joints*) defined directly in Fusion 360. | [`cad/`](cad/) |
+| **2. Data export** | The **fusion2urdf** script automates the export: hierarchical XML structure (URDF) + STL geometry, including the masses and inertia tensors computed by Fusion. | [`urdf/`](urdf/) |
+| **3. Unity integration** | Import through the *URDF Importer*, automatic mapping of the components, physics and motion limits configured with `ArticulationBody`. | [`unity/`](unity/) |
+| **4. Simulation** | Kinematic joint control, a working gripper, real-time collisions. | [`media/`](media/) |
 
-## Structura repository-ului
+## Repository structure
 
 ```
 Brat-Robotic-6DOF/
-├── cad/                          # Modelul sursă Fusion 360 (.f3d)
+├── cad/                          # Fusion 360 source model (.f3d)
 ├── urdf/
-│   └── Brat_description/         # Pachet ROS generat de fusion2urdf
+│   └── Brat_description/         # ROS package generated by fusion2urdf
 │       ├── urdf/                 # Brat.urdf, Brat.xacro, Brat.trans, Brat.gazebo
-│       ├── meshes/               # 14 fișiere STL (vizual + coliziuni)
+│       ├── meshes/               # 14 STL files (visual + collision)
 │       └── launch/               # display.launch, gazebo.launch, controller.launch
 ├── unity/
-│   └── BratRoboticUnity/         # Proiect Unity 6 (Assets, Packages, ProjectSettings)
+│   └── BratRoboticUnity/         # Unity 6 project (Assets, Packages, ProjectSettings)
 │       └── Assets/
-│           ├── Scenes/TutorialScene.unity     # scena principală
-│           ├── URDF/Brat_description/         # robotul importat
+│           ├── Scenes/TutorialScene.unity     # the main scene
+│           ├── URDF/Brat_description/         # the imported robot
 │           ├── Prefabs/  Materials/  Environment/
 │           └── Scripts/TargetPlacement.cs
-├── docs/                         # Documentație tehnică + prezentarea PDF
-└── media/                        # GIF, video demo, capturi de ecran
+├── docs/                         # Technical documentation + the presentation PDF
+└── media/                        # GIF, demo video, screenshots
 ```
 
-## Cum rulezi simularea
+## Running the simulation
 
-### Cerințe
+### Requirements
 
-- **Unity 6.2** (`6000.2.8f1`) — versiunea cu care a fost realizat proiectul
-- Pachetele Robotics, instalate automat din `Packages/manifest.json`:
+- **Unity 6.2** (`6000.2.8f1`) — the version the project was built with
+- The Robotics packages, installed automatically from `Packages/manifest.json`:
   - `com.unity.robotics.urdf-importer` v0.5.2
   - `com.unity.robotics.ros-tcp-connector` v0.7.0
 
-### Pași
+### Steps
 
-1. Clonează repository-ul:
+1. Clone the repository:
    ```bash
-   git clone https://github.com/<utilizator>/Brat-Robotic-6DOF.git
+   git clone https://github.com/StefanHoria/Brat-Robotic-6DOF.git
    ```
-2. În *Unity Hub* → **Add project from disk** → selectează folderul `unity/BratRoboticUnity`.
-3. Deschide scena `Assets/Scenes/TutorialScene.unity`.
-4. Apasă **Play**.
+2. In *Unity Hub* → **Add project from disk** → select the `unity/BratRoboticUnity` folder.
+3. Open the scene `Assets/Scenes/TutorialScene.unity`.
+4. Press **Play**.
 
-Primul import durează câteva minute: Unity descarcă pachetele Robotics din Git și reconstruiește
-folderul `Library/` (care nu este versionat).
+The first import takes a few minutes: Unity downloads the Robotics packages from Git and rebuilds
+the `Library/` folder (which is not versioned).
 
-### Comenzi în timpul simulării
+### Controls during the simulation
 
-| Tastă | Acțiune |
+| Key | Action |
 |---|---|
-| `←` / `→` | Selectează articulația anterioară / următoare (articulația activă se colorează în roșu) |
-| `↑` / `↓` | Rotește sau translatează articulația selectată |
+| `←` / `→` | Select the previous / next joint (the active joint turns red) |
+| `↑` / `↓` | Rotate or translate the selected joint |
 
-Articulația activă și instrucțiunile sunt afișate permanent în *Game view*.
+The active joint and the instructions are displayed permanently in the *Game view*.
 
-> Robotul este controlat de componenta `Controller` (URDF Importer) atașată obiectului rădăcină
-> `Brat`. Parametrii folosiți în scenă: `stiffness = 10000`, `damping = 100`,
+> The robot is driven by the `Controller` component (URDF Importer) attached to the root object
+> `Brat`. The parameters used in the scene: `stiffness = 10000`, `damping = 100`,
 > `forceLimit = 1000`, `speed = 30 °/s`, `torque = 100`, `acceleration = 10`.
 
-## Specificații tehnice
+## Technical specification
 
-### Lanț cinematic
+### Kinematic chain
 
-Robotul are **13 joint-uri** definite în URDF: 5 articulații rotative (axele principale),
-6 legături rigide (elemente structurale fixe) și 2 articulații prismatice (degetele gripper-ului).
+The robot has **13 joints** defined in the URDF: 5 revolute joints (the main axes), 6 rigid links
+(fixed structural elements) and 2 prismatic joints (the gripper fingers).
 
-| Joint | Tip | Părinte → Copil | Axă | Rol |
+| Joint | Type | Parent → Child | Axis | Role |
 |---|---|---|---|---|
-| `Revolute 1` | continuous | `base_link` → `Axa1_1` | Z | Rotația bazei |
-| `Revolute 2` | continuous | `Axa1_1` → `Axa2_1` | X | Umăr |
-| `Revolute 4` | continuous | `capat1_1` → `Axa3_1` | X | Cot |
-| `Revolute 8` | continuous | `capat_1` → `Axa4_1` | X | Încheietură (pitch) |
-| `Revolute 9` | continuous | `Axa4_1` → `Axa5_1` | Z | Încheietură (roll) |
-| `Slider 12` | prismatic | `glisaj_degete_1` → `deget1_1` | Y | Deget stânga (cursă −0,040 … 0 m) |
-| `Slider 13` | prismatic | `glisaj_degete_1` → `deget2_1` | Y | Deget dreapta (cursă −0,0025 … 0,040 m) |
+| `Revolute 1` | continuous | `base_link` → `Axa1_1` | Z | Base rotation |
+| `Revolute 2` | continuous | `Axa1_1` → `Axa2_1` | X | Shoulder |
+| `Revolute 4` | continuous | `capat1_1` → `Axa3_1` | X | Elbow |
+| `Revolute 8` | continuous | `capat_1` → `Axa4_1` | X | Wrist (pitch) |
+| `Revolute 9` | continuous | `Axa4_1` → `Axa5_1` | Z | Wrist (roll) |
+| `Slider 12` | prismatic | `glisaj_degete_1` → `deget1_1` | Y | Left finger (travel −0.040 … 0 m) |
+| `Slider 13` | prismatic | `glisaj_degete_1` → `deget2_1` | Y | Right finger (travel −0.0025 … 0.040 m) |
 
-Rezultă **5 grade de libertate pentru poziționare + 1 pentru prehensiune** (gripper-ul, acționat
-de cele două slidere).
+That gives **5 degrees of freedom for positioning + 1 for gripping** (the gripper, driven by the two
+sliders).
 
-### Masele componentelor
+### Component masses
 
-Calculate automat de Fusion 360 din material și volum, transferate în URDF împreună cu tensorii
-de inerție:
+Computed automatically by Fusion 360 from material and volume, carried into the URDF together with
+the inertia tensors:
 
-| Link | Masă (kg) | Link | Masă (kg) |
+| Link | Mass (kg) | Link | Mass (kg) |
 |---|---|---|---|
-| `base_link` | 5,399 | `capat1_1` | 5,485 |
-| `Axa1_1` | 21,416 | `Tija2_1` | 10,207 |
-| `Axa2_1` | 5,485 | `capat_1` | 5,735 |
-| `Tija_1` | 10,207 | `Axa4_1` | 5,485 |
-| `Axa3_1` | 5,735 | `Axa5_1` | 5,485 |
-| `baza_gripper_1` | 1,404 | `glisaj_degete_1` | 0,969 |
-| `deget1_1` | 0,767 | `deget2_1` | 0,767 |
+| `base_link` | 5.399 | `capat1_1` | 5.485 |
+| `Axa1_1` | 21.416 | `Tija2_1` | 10.207 |
+| `Axa2_1` | 5.485 | `capat_1` | 5.735 |
+| `Tija_1` | 10.207 | `Axa4_1` | 5.485 |
+| `Axa3_1` | 5.735 | `Axa5_1` | 5.485 |
+| `baza_gripper_1` | 1.404 | `glisaj_degete_1` | 0.969 |
+| `deget1_1` | 0.767 | `deget2_1` | 0.767 |
 
-Masă totală: **≈ 79,5 kg**. Mesh-urile STL sunt exportate în milimetri și scalate cu
-`0.001 0.001 0.001` în URDF.
+Total mass: **≈ 79.5 kg**. The STL meshes are exported in millimetres and scaled by
+`0.001 0.001 0.001` in the URDF.
 
-## Documentație detaliată
+## Detailed documentation
 
-| Document | Conținut |
+The documents below are written in Romanian.
+
+| Document | Content |
 |---|---|
-| [`docs/01-modelare-cad.md`](docs/01-modelare-cad.md) | Modelarea în Fusion 360: componente, joint-uri, reguli de respectat înainte de export |
-| [`docs/02-export-urdf.md`](docs/02-export-urdf.md) | Rularea scriptului fusion2urdf, structura pachetului generat, verificare în ROS |
-| [`docs/03-integrare-unity.md`](docs/03-integrare-unity.md) | Importul în Unity, configurarea `ArticulationBody`, problemele întâlnite și soluțiile |
-| [`docs/04-cinematica-si-parametri.md`](docs/04-cinematica-si-parametri.md) | Lanțul cinematic complet, parametrii de control, reglarea fizicii |
-| [`docs/prezentare/`](docs/prezentare/) | Prezentarea PDF susținută la curs |
+| [`docs/01-modelare-cad.md`](docs/01-modelare-cad.md) | Modelling in Fusion 360: components, joints, rules to respect before exporting |
+| [`docs/02-export-urdf.md`](docs/02-export-urdf.md) | Running the fusion2urdf script, the structure of the generated package, verification in ROS |
+| [`docs/03-integrare-unity.md`](docs/03-integrare-unity.md) | Importing into Unity, configuring `ArticulationBody`, the problems encountered and their fixes |
+| [`docs/04-cinematica-si-parametri.md`](docs/04-cinematica-si-parametri.md) | The full kinematic chain, control parameters, physics tuning |
+| [`docs/prezentare/`](docs/prezentare/) | The PDF presentation delivered in class |
 
-## Tehnologii folosite
+## Technologies used
 
-| Tehnologie | Versiune | Rol |
+| Technology | Version | Role |
 |---|---|---|
-| Autodesk Fusion 360 | — | Modelare CAD, definirea joint-urilor, calculul maselor |
-| [fusion2urdf](https://github.com/syuntoku14/fusion2urdf) | — | Export automat Fusion 360 → URDF + STL |
-| Unity | 6.2 (`6000.2.8f1`) | Motor grafic, fizică, randare |
-| [URDF Importer](https://github.com/Unity-Technologies/URDF-Importer) | v0.5.2 | Import URDF, generare `ArticulationBody` |
-| [ROS TCP Connector](https://github.com/Unity-Technologies/ROS-TCP-Connector) | v0.7.0 | Comunicație Unity ↔ ROS (pregătit pentru extindere) |
-| [Unity Robotics Hub](https://github.com/Unity-Technologies/Unity-Robotics-Hub) | — | Scena, prefab-urile și scripturile de bază pick & place |
+| Autodesk Fusion 360 | — | CAD modelling, joint definition, mass computation |
+| [fusion2urdf](https://github.com/syuntoku14/fusion2urdf) | — | Automatic Fusion 360 → URDF + STL export |
+| Unity | 6.2 (`6000.2.8f1`) | Game engine, physics, rendering |
+| [URDF Importer](https://github.com/Unity-Technologies/URDF-Importer) | v0.5.2 | URDF import, `ArticulationBody` generation |
+| [ROS TCP Connector](https://github.com/Unity-Technologies/ROS-TCP-Connector) | v0.7.0 | Unity ↔ ROS communication (ready for future extension) |
+| [Unity Robotics Hub](https://github.com/Unity-Technologies/Unity-Robotics-Hub) | — | The base pick & place scene, prefabs and scripts |
 
-## Licență și atribuiri
+## Licensing and attribution
 
-**Lucrarea proprie** — modelul CAD, descrierea URDF a robotului, configurarea scenei Unity,
-documentația și materialele media: © 2026 Ștefan Horia-Eusebiu, **toate drepturile rezervate**.
-Repository-ul este public pentru consultare și evaluare academică; nu este publicat sub o licență
-open-source. Pentru orice altă utilizare, contactați autorul.
+**This project's own work** — the CAD model, the robot's URDF description, the Unity scene setup,
+the documentation and the media: © 2026 Ștefan Horia-Eusebiu, **all rights reserved**. The
+repository is public for reading and academic review; it is not released under an open-source
+licence. For any other use, please contact the author.
 
-**Componente terțe**, incluse cu licențele lor originale — detalii complete în [`NOTICE`](NOTICE):
+**Third-party components**, included under their original licences — full details in
+[`NOTICE`](NOTICE):
 
-| Componentă | Autor | Licență |
+| Component | Author | Licence |
 |---|---|---|
-| [Unity Robotics Hub](https://github.com/Unity-Technologies/Unity-Robotics-Hub) — scena, prefab-urile, `TargetPlacement.cs`, asset-urile de mediu | Unity Technologies | [Apache 2.0](THIRD-PARTY-LICENSES/Apache-2.0.txt) |
-| [fusion2urdf](https://github.com/syuntoku14/fusion2urdf) — scriptul de export și șabloanele pachetului ROS | Toshinori Kitamura | [MIT](tools/fusion2urdf/LICENSE) |
+| [Unity Robotics Hub](https://github.com/Unity-Technologies/Unity-Robotics-Hub) — the scene, prefabs, `TargetPlacement.cs`, environment assets | Unity Technologies | [Apache 2.0](THIRD-PARTY-LICENSES/Apache-2.0.txt) |
+| [fusion2urdf](https://github.com/syuntoku14/fusion2urdf) — the export script and the ROS package templates | Toshinori Kitamura | [MIT](tools/fusion2urdf/LICENSE) |
 
-Pachetele `urdf-importer` și `ros-tcp-connector` nu sunt incluse în repo — Unity le descarcă
-automat din depozitele lor Git, conform `Packages/manifest.json`.
+The `urdf-importer` and `ros-tcp-connector` packages are not included in the repository — Unity
+downloads them automatically from their Git repositories, as declared in `Packages/manifest.json`.
