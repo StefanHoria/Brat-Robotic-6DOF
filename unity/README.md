@@ -47,7 +47,9 @@ descrise în [`docs/03-integrare-unity.md`](../docs/03-integrare-unity.md).
 ## Proveniență
 
 Proiectul pornește de la tutorialul *Pick-and-Place* din
-[Unity Robotics Hub](https://github.com/Unity-Technologies/Unity-Robotics-Hub) (licență Apache 2.0),
+[Unity Robotics Hub](https://github.com/Unity-Technologies/Unity-Robotics-Hub)
+(© 2020 Unity Technologies, licență [Apache 2.0](../THIRD-PARTY-LICENSES/Apache-2.0.txt) —
+lista fișierelor preluate se află în [`NOTICE`](../NOTICE)),
 din care s-au păstrat scena, prefab-urile și asset-urile de mediu. Robotul original (Niryo One) a
 fost înlocuit cu brațul robotic modelat în cadrul acestui proiect, iar scenele și scripturile
 nefolosite au fost eliminate.

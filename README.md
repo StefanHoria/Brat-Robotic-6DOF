@@ -196,13 +196,17 @@ Masă totală: **≈ 79,5 kg**. Mesh-urile STL sunt exportate în milimetri și 
 
 ## Licență și atribuiri
 
-Codul și documentația proprii acestui proiect sunt publicate sub licența [MIT](LICENSE).
+**Lucrarea proprie** — modelul CAD, descrierea URDF a robotului, configurarea scenei Unity,
+documentația și materialele media: © 2026 Ștefan Horia-Eusebiu, **toate drepturile rezervate**.
+Repository-ul este public pentru consultare și evaluare academică; nu este publicat sub o licență
+open-source. Pentru orice altă utilizare, contactați autorul.
 
-Componente terțe, păstrate cu licențele lor originale:
+**Componente terțe**, incluse cu licențele lor originale — detalii complete în [`NOTICE`](NOTICE):
 
-- **fusion2urdf** © 2018 Toshinori Kitamura — licență MIT.
-  Pachetul `urdf/Brat_description/` este generat de acest script și include `LICENSE`-ul original.
-- **Unity Robotics Hub** © Unity Technologies — licență Apache 2.0.
-  Scena `TutorialScene`, prefab-urile `Table` / `Target` / `TargetPlacement`, scriptul
-  `TargetPlacement.cs` și asset-urile din `Assets/Environment` și `Assets/Materials` provin din
-  tutorialul *Pick-and-Place*.
+| Componentă | Autor | Licență |
+|---|---|---|
+| [Unity Robotics Hub](https://github.com/Unity-Technologies/Unity-Robotics-Hub) — scena, prefab-urile, `TargetPlacement.cs`, asset-urile de mediu | Unity Technologies | [Apache 2.0](THIRD-PARTY-LICENSES/Apache-2.0.txt) |
+| [fusion2urdf](https://github.com/syuntoku14/fusion2urdf) — scriptul de export și șabloanele pachetului ROS | Toshinori Kitamura | [MIT](tools/fusion2urdf/LICENSE) |
+
+Pachetele `urdf-importer` și `ros-tcp-connector` nu sunt incluse în repo — Unity le descarcă
+automat din depozitele lor Git, conform `Packages/manifest.json`.

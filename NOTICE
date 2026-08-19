@@ -1,0 +1,82 @@
+NOTICE
+======
+
+Acest repository conține, pe lângă lucrarea proprie, componente software
+realizate de terți. Mai jos sunt enumerate componentele, autorii lor și
+licențele sub care sunt distribuite.
+
+-------------------------------------------------------------------------------
+1. Unity Robotics Hub — Apache License 2.0
+-------------------------------------------------------------------------------
+
+Unity Robotics Hub
+Copyright (c) 2020 Unity Technologies
+https://github.com/Unity-Technologies/Unity-Robotics-Hub
+
+Licențiat sub Apache License, Version 2.0. O copie a licenței se află în
+THIRD-PARTY-LICENSES/Apache-2.0.txt și poate fi obținută și de la:
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Cu excepția cazurilor în care legea aplicabilă o cere sau există un acord
+scris, software-ul distribuit sub această licență este furnizat "AS IS",
+FĂRĂ GARANȚII SAU CONDIȚII DE NICIUN FEL, exprese sau implicite.
+
+Fișiere provenite din acest proiect (tutorialul Pick-and-Place), unele
+modificate în cadrul lucrării de față:
+
+    unity/BratRoboticUnity/Assets/Scenes/TutorialScene.unity   (modificat:
+        robotul Niryo One a fost înlocuit cu brațul robotic propriu, s-a
+        adăugat o cameră secundară)
+    unity/BratRoboticUnity/Assets/Scripts/TargetPlacement.cs
+    unity/BratRoboticUnity/Assets/Scripts/Unity.Robotics.PickAndPlace.asmdef
+    unity/BratRoboticUnity/Assets/Prefabs/          (Table, Target, TargetPlacement)
+    unity/BratRoboticUnity/Assets/Materials/
+    unity/BratRoboticUnity/Assets/Environment/      (ModTable.fbx, SymmetryCube.fbx,
+                                                     TableTopLogo.png)
+    unity/BratRoboticUnity/Assets/RosMessages/
+    unity/BratRoboticUnity/ProjectSettings/         (configurația inițială a
+                                                     proiectului; modificat)
+
+Pachetele com.unity.robotics.urdf-importer și com.unity.robotics.ros-tcp-connector
+NU sunt incluse în acest repository — sunt descărcate automat de Unity din
+depozitele lor Git, conform Packages/manifest.json.
+
+-------------------------------------------------------------------------------
+2. fusion2urdf — MIT License
+-------------------------------------------------------------------------------
+
+fusion2urdf (URDF Exporter for Fusion 360)
+Copyright (c) 2018 Toshinori Kitamura
+https://github.com/syuntoku14/fusion2urdf
+
+Licențiat sub MIT License. Copii ale licenței, distribuite împreună cu
+componentele respective:
+
+    tools/fusion2urdf/LICENSE
+    tools/fusion2urdf/URDF_Exporter/package/LICENSE
+    urdf/Brat_description/LICENSE
+    unity/BratRoboticUnity/Assets/URDF/Brat_description/LICENSE
+
+Componente incluse:
+
+    tools/fusion2urdf/URDF_Exporter/    scriptul de export, versiune fork
+                                        adaptată pentru Python 3.12
+    urdf/Brat_description/              pachet ROS generat de acest script;
+                                        fișierele de configurare (package.xml,
+                                        CMakeLists.txt, launch/) provin din
+                                        șabloanele scriptului, iar descrierea
+                                        robotului și mesh-urile STL sunt
+                                        generate din modelul CAD propriu
+
+-------------------------------------------------------------------------------
+3. Lucrare proprie
+-------------------------------------------------------------------------------
+
+Copyright (c) 2026 Ștefan Horia-Eusebiu. Toate drepturile rezervate.
+
+Modelul CAD (cad/), descrierea URDF a robotului și mesh-urile generate din el,
+configurarea scenei Unity, documentația din docs/ și materialele din media/
+sunt lucrare proprie și nu sunt publicate sub o licență open-source. Pentru
+orice utilizare care depășește vizualizarea și evaluarea academică, contactați
+autorul.
