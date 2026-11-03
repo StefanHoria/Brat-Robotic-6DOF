@@ -84,7 +84,7 @@ plus sub-obiectele `Visuals` și `Collisions`:
 ## Structura repository-ului
 
 ```
-Brat-Robotic-6DOF/
+6-DOF-Robotic-Arm/
 ├── cad/                          # Modelul sursă Fusion 360 (.f3d)
 ├── urdf/
 │   └── Brat_description/         # Pachet ROS generat de fusion2urdf
@@ -115,7 +115,7 @@ Brat-Robotic-6DOF/
 
 1. Clonează repository-ul:
    ```bash
-   git clone https://github.com/<utilizator>/Brat-Robotic-6DOF.git
+   git clone https://github.com/StefanHoria/6-DOF-Robotic-Arm.git
    ```
 2. În *Unity Hub* → **Add project from disk** → selectează folderul `unity/BratRoboticUnity`.
 3. Deschide scena `Assets/Scenes/TutorialScene.unity`.
